@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proyecto T4 - Web + Refactorización en Java</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- MENÚ -->
+  <div id="menu">
+    <div class="menu-contenido">
+      <div class="logo">Proyecto T4</div>
+      <div class="enlaces">
+        <a href="#proyecto">Proyecto</a>
+        <a href="#equipo">Equipo</a>
+        <a href="#tecnologias">Tecnologías</a>
+        <a href="#programa">Programa Java</a>
+        <a href="#mejoras">Mejoras</a>
+        <a href="#git">Git</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- PORTADA -->
+  <div id="portada">
+    <div class="portada-contenido">
+      <p class="etiqueta">Entornos de Desarrollo · 1.º DAW</p>
+      <h1>Web + Refactorización en Java</h1>
+      <p class="subtitulo">
+        Trabajo en equipo con Git y GitHub para mejorar un código Java antiguo
+        y presentarlo en esta página.
+      </p>
+      <div class="botones">
+        <a class="boton boton-principal" href="#equipo">Conoce al equipo</a>
+        <!-- COMPLETAR: poned la URL de vuestro repositorio de GitHub -->
+        <a class="boton boton-secundario" href="#">Ver repositorio</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROYECTO -->
+  <div class="bloque" id="proyecto">
+    <h2>Sobre el proyecto</h2>
+    <p class="intro">
+      Este trabajo simula cómo se desarrolla software en una empresa:
+      varias personas, un único repositorio y un código que hay que mejorar.
+    </p>
+    <div class="fila">
+      <div class="tarjeta">
+        <h3>Git y GitHub</h3>
+        <p>Trabajamos desde la terminal con ramas, commits, pull requests, restore y revert.</p>
+      </div>
+      <div class="tarjeta">
+        <h3>Refactorización</h3>
+        <p>Mejoramos un programa Java sin cambiar lo que hace: nombres, constantes y métodos.</p>
+      </div>
+      <div class="tarjeta">
+        <h3>Trabajo en equipo</h3>
+        <p>Cada uno trabaja en su rama y después fusionamos los cambios en main.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- EQUIPO -->
+  <div class="bloque bloque-gris" id="equipo">
+    <h2>El equipo</h2>
+    <p class="intro">Somos dos alumnos de 1.º DAW.</p>
+    <div class="fila">
+      <div class="persona">
+        <div class="foto">A</div>
+        <h3>Aarón Fernández Ternero</h3>
+        <p class="cargo">1.º DAW</p>
+        <!-- COMPLETAR: roles y una frase sobre vuestra parte -->
+        <p>Roles: por completar.</p>
+      </div>
+      <div class="persona">
+        <div class="foto">M</div>
+        <h3>Marcos España Grijota</h3>
+        <p class="cargo">1.º DAW</p>
+        <!-- COMPLETAR: roles y una frase sobre vuestra parte -->
+        <p>Roles: por completar.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TECNOLOGÍAS -->
+  <div class="bloque" id="tecnologias">
+    <h2>Tecnologías que usamos</h2>
+    <div class="etiquetas">
+      <span class="chip">HTML</span>
+      <span class="chip">CSS</span>
+      <span class="chip">Java</span>
+      <span class="chip">Git</span>
+      <span class="chip">GitHub</span>
+      <span class="chip">Eclipse</span>
+      <span class="chip">Visual Studio Code</span>
+    </div>
+  </div>
+
+  <!-- PROGRAMA JAVA -->
+  <div class="bloque bloque-gris" id="programa">
+    <h2>El programa Java</h2>
+    <!-- COMPLETAR: nombre y descripción del programa -->
+    <p class="intro">
+      El programa elegido es <strong>[nombre del programa]</strong>.
+      Explica aquí qué hace, qué datos pide y qué muestra por pantalla.
+    </p>
+    <div class="fila">
+      <div class="tarjeta">
+        <h3>Qué hace</h3>
+        <ul>
+          <li>Funcionalidad 1</li>
+          <li>Funcionalidad 2</li>
+          <li>Funcionalidad 3</li>
+        </ul>
+      </div>
+      <div class="tarjeta">
+        <h3>Ejemplo de ejecución</h3>
+        <!-- COMPLETAR: salida real del programa -->
+        <pre class="codigo">Introduce un dato: ...
+Resultado: ...</pre>
+      </div>
+    </div>
+    <p>
+      En el repositorio hay dos versiones: <strong>CodigoOriginal</strong> (sin modificar)
+      y <strong>CodigoLimpio</strong> (con las mejoras). Las dos dan el mismo resultado.
+    </p>
+  </div>
+
+  <!-- MEJORAS -->
+  <div class="bloque" id="mejoras">
+    <h2>Mejoras aplicadas al código</h2>
+    <p class="intro">Estos son los tres cambios obligatorios, con un ejemplo de antes y después.</p>
+    <!-- COMPLETAR: cambiad los ejemplos por los de vuestro código -->
+    <div class="fila">
+      <div class="tarjeta">
+        <h3>Rename</h3>
+        <p>Nombres que se entienden.</p>
+        <pre class="codigo antes">double x;</pre>
+        <pre class="codigo despues">double precioTotalConIva;</pre>
+      </div>
+      <div class="tarjeta">
+        <h3>Extract Constant</h3>
+        <p>Números sueltos pasados a constantes.</p>
+        <pre class="codigo antes">total = precio * 1.21;</pre>
+        <pre class="codigo despues">static final double IVA_GENERAL = 0.21;</pre>
+      </div>
+      <div class="tarjeta">
+        <h3>Extract Method</h3>
+        <p>Métodos largos divididos en otros más pequeños.</p>
+        <pre class="codigo antes">main() con 60 líneas</pre>
+        <pre class="codigo despues">calcularDescuento()</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- GIT -->
+  <div class="bloque bloque-gris" id="git">
+    <h2>Cómo hemos trabajado con Git</h2>
+    <div class="pasos">
+      <div class="paso"><span class="numero">1</span> Crear el repositorio en GitHub y conectar las claves SSH</div>
+      <div class="paso"><span class="numero">2</span> Clonar el repositorio en cada ordenador</div>
+      <div class="paso"><span class="numero">3</span> Crear una rama para Java y otra para la web</div>
+      <div class="paso"><span class="numero">4</span> Hacer commits pequeños y subirlos con push</div>
+      <div class="paso"><span class="numero">5</span> Probar restore y revert para deshacer cambios</div>
+      <div class="paso"><span class="numero">6</span> Fusionar las ramas en main con Pull Request</div>
+    </div>
+  </div>
+
+  <!-- PIE -->
+  <div id="pie">
+    <p>Proyecto T4 · Entornos de Desarrollo · 1.º DAW</p>
+    <p>Aarón Fernández Ternero y Marcos España Grijota</p>
+  </div>
+
+</body>
+</html>
