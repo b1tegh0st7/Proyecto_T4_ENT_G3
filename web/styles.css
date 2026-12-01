@@ -201,6 +201,13 @@ a {
   border-radius: 20px;
   padding: 8px 18px;
   font-weight: bold;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.chip:hover {
+  background-color: #1565c0;
+  color: #ffffff;
+  border-color: #1565c0;
 }
 
 /* ---------- Código ---------- */
