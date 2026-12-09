@@ -149,6 +149,26 @@ Ingreso realizado. Nuevo saldo: 500.0 euros</code></pre>
             </p>
 
             <h3>En el código Java</h3>
+
+            <div class="cifras">
+                <div class="cifra">
+                    <span class="cifra-numero">198 → 40</span>
+                    <span class="cifra-texto">líneas del método main (el código se reparte en 15 métodos)</span>
+                </div>
+                <div class="cifra">
+                    <span class="cifra-numero">4 → 1</span>
+                    <span class="cifra-texto">veces que se escribe la búsqueda de una cuenta</span>
+                </div>
+                <div class="cifra">
+                    <span class="cifra-numero">0 → 4</span>
+                    <span class="cifra-texto">constantes con nombre</span>
+                </div>
+                <div class="cifra">
+                    <span class="cifra-numero">1 → 15</span>
+                    <span class="cifra-texto">métodos en la clase Main</span>
+                </div>
+            </div>
+
             <div class="rejilla">
                 <article class="tarjeta">
                     <h4>Rename</h4>
@@ -156,34 +176,38 @@ Ingreso realizado. Nuevo saldo: 500.0 euros</code></pre>
                     <p class="leyenda">Antes</p>
                     <pre class="codigo antes"><code>int op = 0;
 float x;
+String n;
 Cuenta c;
 BufferedReader br</code></pre>
                     <p class="leyenda">Después</p>
-                    <pre class="codigo despues"><code>int opcion = 0;
+                    <pre class="codigo despues"><code>int opcion;
 float cantidad;
+String titular;
 Cuenta cuenta;
 BufferedReader lector</code></pre>
                 </article>
 
                 <article class="tarjeta">
                     <h4>Extract Constant</h4>
-                    <p>Los números sueltos pasan a constantes con nombre, en un solo sitio.</p>
+                    <p>Los números sueltos pasan a constantes con nombre, en un solo sitio. Hay cuatro:
+                        <code>LIMITE_RETIRADA</code>, <code>COMISION_TRANSFERENCIA</code>,
+                        <code>PRIMER_NUMERO_CUENTA</code> e <code>INTERES_POR_DEFECTO</code>.</p>
                     <p class="leyenda">Antes</p>
                     <pre class="codigo antes"><code>} else if (x &gt; 600) {
 c.retirar(x + 1.5f);
 c.setInteresAnual(2.5f);</code></pre>
                     <p class="leyenda">Después</p>
                     <pre class="codigo despues"><code>} else if (cantidad &gt; LIMITE_RETIRADA) {
-cuenta.retirar(cantidad + COMISION_TRANSFERENCIA);
-cuenta.setInteresAnual(INTERES_ANUAL_INICIAL);</code></pre>
+origen.retirar(cantidad + COMISION_TRANSFERENCIA);
+this.interesAnual = INTERES_POR_DEFECTO;</code></pre>
                 </article>
 
                 <article class="tarjeta">
                     <h4>Extract Method</h4>
                     <p>
-                        El <code>main</code> tenía unas 200 líneas y la búsqueda de la cuenta
-                        estaba copiada varias veces. Ahora el <code>main</code> tiene unas 45 líneas
-                        y cada opción del menú es un método.
+                        El <code>main</code> tenía 198 líneas y la búsqueda de la cuenta
+                        estaba copiada en cuatro opciones. Ahora el <code>main</code> tiene unas 40 líneas,
+                        la búsqueda está en un único método y cada opción del menú tiene el suyo.
                     </p>
                     <p class="leyenda">Antes (repetido en cuatro opciones)</p>
                     <pre class="codigo antes"><code>c = null;
@@ -193,26 +217,46 @@ for (int i = 0; i &lt; lista.size(); i++) {
     }
 }</code></pre>
                     <p class="leyenda">Después</p>
-                    <pre class="codigo despues"><code>Cuenta cuenta = buscarCuenta(cuentas, numeroCuenta);
+                    <pre class="codigo despues"><code>Cuenta cuenta = buscarCuenta(numeroCuenta);
 
 case 2:
-    ingresarDinero(lector, cuentas);
+    ingresarDinero();
     break;</code></pre>
                 </article>
 
                 <article class="tarjeta">
-                    <h4>Comentarios Javadoc</h4>
-                    <p>La clase y todos los métodos están documentados.</p>
+                    <h4>Move Method</h4>
+                    <p>El cálculo de los intereses estaba en el <code>Main</code>. Ahora lo hace la propia
+                        clase <code>Cuenta</code>, que es la que tiene el saldo y el interés.</p>
+                    <p class="leyenda">Antes (en Main)</p>
+                    <pre class="codigo antes"><code>x = c.getSaldo() * c.getInteresAnual() / 100;
+c.setSaldo(c.getSaldo() + x);</code></pre>
+                    <p class="leyenda">Después (en Cuenta)</p>
+                    <pre class="codigo despues"><code>public float aplicarIntereses() {
+    float intereses = saldo * interesAnual / 100;
+    saldo += intereses;
+    return intereses;
+}</code></pre>
+                </article>
+
+                <article class="tarjeta">
+                    <h4>Simplificar el código</h4>
+                    <p>Condiciones más cortas, <code>for</code> mejorado, <code>return</code> para salir pronto
+                        y métodos para leer por teclado (<code>leerTexto</code>, <code>leerEntero</code>
+                        y <code>leerDecimal</code>).</p>
                     <p class="leyenda">Antes</p>
-                    <pre class="codigo antes"><code>Sin comentarios en los métodos.</code></pre>
+                    <pre class="codigo antes"><code>e = false;
+for (int i = 0; i &lt; lista.size(); i++) {
+    if (lista.get(i).getDni().equals(d)) {
+        e = true;
+    }
+}
+if (e == true) {</code></pre>
                     <p class="leyenda">Después</p>
-                    <pre class="codigo despues"><code>/**
- * Busca una cuenta por su numero.
- *
- * @param cuentas lista de cuentas del banco
- * @param numeroCuenta numero que se busca
- * @return la cuenta, o null si no existe
- */</code></pre>
+                    <pre class="codigo despues"><code>if (existeDni(dni)) {
+    System.out.println("Ya existe una cuenta con ese DNI.");
+    return;
+}</code></pre>
                 </article>
             </div>
 

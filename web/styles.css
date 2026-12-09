@@ -2,7 +2,7 @@
    styles.css - Proyecto T4 (Entornos de Desarrollo, 1.º DAW)
    Orden: 1. Variables   2. General   3. Estructura común
           4. Cabecera    5. Portada   6. Tarjetas y equipo
-          7. Tecnologías 8. Código    9. Pasos de Git
+          7. Tecnologías 8. Código (y cifras)    9. Pasos de Git
           10. Pie
    ========================================================== */
 
@@ -247,7 +247,7 @@ a {
   border-color: var(--azul);
 }
 
-/* 8. Código (ejemplos y mejoras) ---------------------------- */
+/* 8. Código (ejemplos, mejoras y cifras) ------------------- */
 .codigo {
   margin: 0 0 12px 0;
   padding: 12px;
@@ -272,6 +272,35 @@ a {
   font-size: 14px;
   font-weight: bold;
   color: var(--gris-texto);
+}
+
+.cifras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.cifra {
+  flex: 1;
+  min-width: 180px;
+  background-color: var(--azul-claro);
+  border: 1px solid var(--azul-borde);
+  border-radius: 10px;
+  padding: 14px 18px;
+  text-align: center;
+}
+
+.cifra-numero {
+  display: block;
+  color: var(--azul-texto);
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.cifra-texto {
+  font-size: 14px;
+  color: var(--texto);
 }
 
 /* 9. Pasos de Git -------------------------------------------- */
