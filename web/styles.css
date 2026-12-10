@@ -1,0 +1,345 @@
+/* ==========================================================
+   styles.css - Proyecto T4 (Entornos de Desarrollo, 1.º DAW)
+   Orden: 1. Variables   2. General   3. Estructura común
+          4. Cabecera    5. Portada   6. Tarjetas y equipo
+          7. Tecnologías 8. Código (y cifras)    9. Pasos de Git
+          10. Pie
+   ========================================================== */
+
+/* 1. Variables (los colores se definen una sola vez) ------- */
+:root {
+  --azul: #1565c0;
+  --azul-oscuro: #0d2b4e;
+  --azul-claro: #e3f2fd;
+  --azul-borde: #90caf9;
+  --azul-texto: #0d47a1;
+  --gris-fondo: #eceff1;
+  --gris-borde: #cfd8dc;
+  --gris-texto: #607d8b;
+  --texto: #263238;
+  --blanco: #ffffff;
+  --rojo: #e53935;
+  --verde: #43a047;
+}
+
+/* 2. General ------------------------------------------------ */
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--texto);
+  background-color: var(--blanco);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin-top: 0;
+}
+
+a {
+  color: var(--azul);
+}
+
+/* 3. Estructura común --------------------------------------- */
+.contenedor {
+  width: 85%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.seccion {
+  padding: 60px 8%;
+}
+
+.seccion-alterna {
+  background-color: var(--gris-fondo);
+}
+
+.seccion h2 {
+  font-size: 32px;
+  color: var(--azul-oscuro);
+  border-left: 6px solid var(--azul);
+  padding-left: 14px;
+}
+
+.seccion h3 {
+  margin-top: 40px;
+  color: var(--azul-oscuro);
+}
+
+.intro {
+  max-width: 700px;
+  margin-bottom: 30px;
+}
+
+.rejilla {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+/* 4. Cabecera y menú ---------------------------------------- */
+.cabecera {
+  background-color: var(--azul-oscuro);
+  padding: 14px 0;
+}
+
+.menu {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.logo {
+  color: var(--blanco);
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.enlaces a {
+  color: var(--gris-borde);
+  text-decoration: none;
+}
+
+.enlaces a:hover {
+  color: var(--blanco);
+  text-decoration: underline;
+}
+
+/* 5. Portada ------------------------------------------------- */
+.portada {
+  background-color: var(--azul);
+  color: var(--blanco);
+  padding: 80px 0;
+}
+
+.sobretitulo {
+  color: var(--azul-borde);
+  font-size: 15px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.portada h1 {
+  font-size: 48px;
+  margin-bottom: 15px;
+}
+
+.subtitulo {
+  max-width: 600px;
+  font-size: 20px;
+  color: var(--azul-claro);
+}
+
+.botones {
+  margin-top: 30px;
+}
+
+.boton {
+  display: inline-block;
+  padding: 12px 26px;
+  margin-right: 12px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.boton-principal {
+  background-color: var(--blanco);
+  color: var(--azul);
+}
+
+.boton-secundario {
+  border: 2px solid var(--blanco);
+  color: var(--blanco);
+}
+
+.boton:hover {
+  opacity: 0.85;
+}
+
+/* 6. Tarjetas y equipo -------------------------------------- */
+.tarjeta,
+.persona {
+  flex: 1;
+  min-width: 240px;
+  background-color: var(--blanco);
+  border: 1px solid var(--gris-borde);
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.tarjeta:hover {
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+}
+
+.tarjeta h3,
+.tarjeta h4 {
+  margin-top: 0;
+  color: var(--azul);
+}
+
+.persona {
+  padding: 25px;
+  text-align: center;
+}
+
+.foto {
+  width: 90px;
+  height: 90px;
+  margin: 0 auto 15px auto;
+  border-radius: 50%;
+  background-color: var(--azul);
+  color: var(--blanco);
+  font-size: 40px;
+  font-weight: bold;
+  line-height: 90px;
+}
+
+.persona h3 {
+  margin-top: 0;
+  margin-bottom: 4px;
+  color: var(--texto);
+}
+
+.curso {
+  margin-top: 0;
+  color: var(--gris-texto);
+}
+
+/* 7. Tecnologías --------------------------------------------- */
+.tecnologias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tecnologias li {
+  background-color: var(--azul-claro);
+  color: var(--azul-texto);
+  border: 1px solid var(--azul-borde);
+  border-radius: 20px;
+  padding: 8px 18px;
+  font-weight: bold;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.tecnologias li:hover {
+  background-color: var(--azul);
+  color: var(--blanco);
+  border-color: var(--azul);
+}
+
+/* 8. Código (ejemplos, mejoras y cifras) ------------------- */
+.codigo {
+  margin: 0 0 12px 0;
+  padding: 12px;
+  background-color: var(--texto);
+  color: var(--gris-fondo);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 14px;
+  border-radius: 6px;
+  overflow-x: auto;
+}
+
+.antes {
+  border-left: 5px solid var(--rojo);
+}
+
+.despues {
+  border-left: 5px solid var(--verde);
+}
+
+.leyenda {
+  margin: 12px 0 4px 0;
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--gris-texto);
+}
+
+.cifras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.cifra {
+  flex: 1;
+  min-width: 180px;
+  background-color: var(--azul-claro);
+  border: 1px solid var(--azul-borde);
+  border-radius: 10px;
+  padding: 14px 18px;
+  text-align: center;
+}
+
+.cifra-numero {
+  display: block;
+  color: var(--azul-texto);
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.cifra-texto {
+  font-size: 14px;
+  color: var(--texto);
+}
+
+/* 9. Pasos de Git -------------------------------------------- */
+.pasos {
+  max-width: 700px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.paso {
+  background-color: var(--blanco);
+  border: 1px solid var(--gris-borde);
+  border-radius: 8px;
+  padding: 14px 18px;
+  margin-bottom: 12px;
+}
+
+.numero {
+  display: inline-block;
+  width: 30px;
+  height: 30px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background-color: var(--azul);
+  color: var(--blanco);
+  text-align: center;
+  line-height: 30px;
+  font-weight: bold;
+}
+
+/* 10. Pie ----------------------------------------------------- */
+.pie {
+  background-color: var(--azul-oscuro);
+  color: var(--gris-borde);
+  text-align: center;
+  padding: 25px;
+}
+
+.pie p {
+  margin: 4px 0;
+}

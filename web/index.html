@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+        content="Proyecto de Entornos de Desarrollo (1.º DAW): refactorización del programa Java Banco IAC y de esta web hecha con HTML y CSS.">
+    <title>Proyecto T4 - Web + Refactorización en Java</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header class="cabecera">
+        <nav class="menu contenedor" aria-label="Secciones de la página">
+            <span class="logo">Proyecto T4</span>
+            <ul class="enlaces">
+                <li><a href="#proyecto">Proyecto</a></li>
+                <li><a href="#equipo">Equipo</a></li>
+                <li><a href="#tecnologias">Tecnologías</a></li>
+                <li><a href="#programa">Programa Java</a></li>
+                <li><a href="#mejoras">Mejoras</a></li>
+                <li><a href="#git">Git</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="portada" id="inicio">
+            <div class="contenedor">
+                <p class="sobretitulo">Entornos de Desarrollo · 1.º DAW</p>
+                <h1>Web + Refactorización en Java</h1>
+                <p class="subtitulo">
+                    Proyecto desarrollado para refactorizar un código java creado por nosotros
+                    y una web con tecnologías html y css en la que se muestra la información del proyecto.
+                </p>
+                <div class="botones">
+                    <a class="boton boton-principal" href="#equipo">Conoce al equipo</a>
+                    <a class="boton boton-secundario" href="https://github.com/b1tegh0st7/Proyecto_T4_ENT_G3"
+                        target="_blank" rel="noopener">Ver repositorio</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="seccion" id="proyecto">
+            <h2>Sobre el proyecto</h2>
+            <p class="intro">
+                Este trabajo simula cómo se desarrolla software en una empresa:
+                varias personas, un único repositorio y un código que hay que mejorar.
+            </p>
+            <div class="rejilla">
+                <article class="tarjeta">
+                    <h3>Git y GitHub</h3>
+                    <p>Trabajamos desde la terminal con ramas, commits, pull requests, restore y revert.</p>
+                </article>
+                <article class="tarjeta">
+                    <h3>Refactorización</h3>
+                    <p>Mejoramos un programa Java sin cambiar lo que hace: nombres, constantes y métodos.</p>
+                </article>
+                <article class="tarjeta">
+                    <h3>Trabajo en equipo</h3>
+                    <p>Cada uno trabaja en su rama y después fusionamos los cambios en main.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="seccion seccion-alterna" id="equipo">
+            <h2>El equipo</h2>
+            <p class="intro">Somos dos alumnos de 1.º DAW.</p>
+            <div class="rejilla">
+                <article class="persona">
+                    <div class="foto" aria-hidden="true">A</div>
+                    <h3>Aarón Fernández Ternero</h3>
+                    <p class="curso">1.º DAW</p>
+                    <!-- COMPLETAR: roles y una frase sobre vuestra parte -->
+                    <p>Roles: por completar.</p>
+                </article>
+                <article class="persona">
+                    <div class="foto" aria-hidden="true">M</div>
+                    <h3>Marcos España Grijota</h3>
+                    <p class="curso">1.º DAW</p>
+                    <!-- COMPLETAR: roles y una frase sobre vuestra parte -->
+                    <p>Roles: por completar.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="seccion" id="tecnologias">
+            <h2>Tecnologías que usamos</h2>
+            <ul class="tecnologias">
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>Java</li>
+                <li>Git</li>
+                <li>GitHub</li>
+                <li>Eclipse</li>
+                <li>Visual Studio Code</li>
+            </ul>
+        </section>
+
+        <section class="seccion seccion-alterna" id="programa">
+            <h2>El programa Java</h2>
+            <p class="intro">
+                El programa se llama <strong>Banco IAC</strong>. Es una aplicación de consola
+                que simula las operaciones básicas de un banco. Los datos se piden por teclado
+                con BufferedReader y el programa está hecho con clases y objetos.
+            </p>
+            <div class="rejilla">
+                <article class="tarjeta">
+                    <h3>Funcionalidades</h3>
+                    <ul>
+                        <li>Crear cuentas (el número se asigna solo y no se repite el DNI)</li>
+                        <li>Ingresar y retirar dinero (máximo 600 € por retirada)</li>
+                        <li>Consultar los datos y el saldo de una cuenta</li>
+                        <li>Hacer transferencias entre cuentas (comisión de 1,5 €)</li>
+                        <li>Listar todas las cuentas del banco</li>
+                        <li>Aplicar los intereses anuales a una cuenta</li>
+                    </ul>
+                </article>
+                <article class="tarjeta">
+                    <h3>Ejemplo de ejecución</h3>
+                    <pre class="codigo"><code>===== BANCO IAC =====
+
+1. Crear cuenta
+2. Ingresar dinero
+...
+Elige una opcion: 2
+Numero de cuenta: 1001
+Cantidad a ingresar: 500
+Ingreso realizado. Nuevo saldo: 500.0 euros</code></pre>
+                </article>
+            </div>
+            <p>
+                En el repositorio hay dos versiones: <strong>CodigoOriginal</strong> (paquete
+                <code>codigoOriginal</code>, sin modificar)
+                y <strong>CodigoLimpio</strong> (paquete <code>codigoLimpio</code>, con las mejoras).
+                Las dos dan exactamente el mismo resultado.
+            </p>
+        </section>
+
+        <section class="seccion" id="mejoras">
+            <h2>Mejoras aplicadas</h2>
+            <p class="intro">
+                Hemos refactorizado el código Java y esta misma web. Refactorizar es mejorar
+                el código sin cambiar lo que hace. Estos son los cambios, con ejemplos reales
+                de antes y después.
+            </p>
+
+            <h3>En el código Java</h3>
+
+            <div class="cifras">
+                <div class="cifra">
+                    <span class="cifra-numero">198 → 40</span>
+                    <span class="cifra-texto">líneas del método main (el código se reparte en 15 métodos)</span>
+                </div>
+                <div class="cifra">
+                    <span class="cifra-numero">4 → 1</span>
+                    <span class="cifra-texto">veces que se escribe la búsqueda de una cuenta</span>
+                </div>
+                <div class="cifra">
+                    <span class="cifra-numero">0 → 4</span>
+                    <span class="cifra-texto">constantes con nombre</span>
+                </div>
+                <div class="cifra">
+                    <span class="cifra-numero">1 → 15</span>
+                    <span class="cifra-texto">métodos en la clase Main</span>
+                </div>
+            </div>
+
+            <div class="rejilla">
+                <article class="tarjeta">
+                    <h4>Rename</h4>
+                    <p>Nombres de variables que se entienden a la primera.</p>
+                    <p class="leyenda">Antes</p>
+                    <pre class="codigo antes"><code>int op = 0;
+float x;
+String n;
+Cuenta c;
+BufferedReader br</code></pre>
+                    <p class="leyenda">Después</p>
+                    <pre class="codigo despues"><code>int opcion;
+float cantidad;
+String titular;
+Cuenta cuenta;
+BufferedReader lector</code></pre>
+                </article>
+
+                <article class="tarjeta">
+                    <h4>Extract Constant</h4>
+                    <p>Los números sueltos pasan a constantes con nombre, en un solo sitio. Hay cuatro:
+                        <code>LIMITE_RETIRADA</code>, <code>COMISION_TRANSFERENCIA</code>,
+                        <code>PRIMER_NUMERO_CUENTA</code> e <code>INTERES_POR_DEFECTO</code>.</p>
+                    <p class="leyenda">Antes</p>
+                    <pre class="codigo antes"><code>} else if (x &gt; 600) {
+c.retirar(x + 1.5f);
+c.setInteresAnual(2.5f);</code></pre>
+                    <p class="leyenda">Después</p>
+                    <pre class="codigo despues"><code>} else if (cantidad &gt; LIMITE_RETIRADA) {
+origen.retirar(cantidad + COMISION_TRANSFERENCIA);
+this.interesAnual = INTERES_POR_DEFECTO;</code></pre>
+                </article>
+
+                <article class="tarjeta">
+                    <h4>Extract Method</h4>
+                    <p>
+                        El <code>main</code> tenía 198 líneas y la búsqueda de la cuenta
+                        estaba copiada en cuatro opciones. Ahora el <code>main</code> tiene unas 40 líneas,
+                        la búsqueda está en un único método y cada opción del menú tiene el suyo.
+                    </p>
+                    <p class="leyenda">Antes (repetido en cuatro opciones)</p>
+                    <pre class="codigo antes"><code>c = null;
+for (int i = 0; i &lt; lista.size(); i++) {
+    if (lista.get(i).getNumeroCuenta() == num) {
+        c = lista.get(i);
+    }
+}</code></pre>
+                    <p class="leyenda">Después</p>
+                    <pre class="codigo despues"><code>Cuenta cuenta = buscarCuenta(numeroCuenta);
+
+case 2:
+    ingresarDinero();
+    break;</code></pre>
+                </article>
+
+                <article class="tarjeta">
+                    <h4>Move Method</h4>
+                    <p>El cálculo de los intereses estaba en el <code>Main</code>. Ahora lo hace la propia
+                        clase <code>Cuenta</code>, que es la que tiene el saldo y el interés.</p>
+                    <p class="leyenda">Antes (en Main)</p>
+                    <pre class="codigo antes"><code>x = c.getSaldo() * c.getInteresAnual() / 100;
+c.setSaldo(c.getSaldo() + x);</code></pre>
+                    <p class="leyenda">Después (en Cuenta)</p>
+                    <pre class="codigo despues"><code>public float aplicarIntereses() {
+    float intereses = saldo * interesAnual / 100;
+    saldo += intereses;
+    return intereses;
+}</code></pre>
+                </article>
+
+                <article class="tarjeta">
+                    <h4>Simplificar el código</h4>
+                    <p>Condiciones más cortas, <code>for</code> mejorado, <code>return</code> para salir pronto
+                        y métodos para leer por teclado (<code>leerTexto</code>, <code>leerEntero</code>
+                        y <code>leerDecimal</code>).</p>
+                    <p class="leyenda">Antes</p>
+                    <pre class="codigo antes"><code>e = false;
+for (int i = 0; i &lt; lista.size(); i++) {
+    if (lista.get(i).getDni().equals(d)) {
+        e = true;
+    }
+}
+if (e == true) {</code></pre>
+                    <p class="leyenda">Después</p>
+                    <pre class="codigo despues"><code>if (existeDni(dni)) {
+    System.out.println("Ya existe una cuenta con ese DNI.");
+    return;
+}</code></pre>
+                </article>
+            </div>
+
+            <h3>En la web (HTML y CSS)</h3>
+            <div class="rejilla">
+                <article class="tarjeta">
+                    <h4>HTML semántico</h4>
+                    <p>Las etiquetas dicen qué es cada parte de la página, en vez de usar solo <code>div</code>.</p>
+                    <p class="leyenda">Antes</p>
+                    <pre class="codigo antes"><code>&lt;div id="menu"&gt;
+&lt;div id="portada"&gt;
+&lt;div class="bloque"&gt;
+&lt;div id="pie"&gt;</code></pre>
+                    <p class="leyenda">Después</p>
+                    <pre class="codigo despues"><code>&lt;header&gt; y &lt;nav&gt;
+&lt;main&gt;
+&lt;section&gt; y &lt;article&gt;
+&lt;footer&gt;</code></pre>
+                </article>
+
+                <article class="tarjeta">
+                    <h4>Colores en variables</h4>
+                    <p>Cada color se escribe una sola vez y se reutiliza con <code>var()</code>.</p>
+                    <p class="leyenda">Antes</p>
+                    <pre class="codigo antes"><code>background-color: #1565c0;
+color: #1565c0;
+border-left: 6px solid #1565c0;</code></pre>
+                    <p class="leyenda">Después</p>
+                    <pre class="codigo despues"><code>:root { --azul: #1565c0; }
+
+background-color: var(--azul);</code></pre>
+                </article>
+
+                <article class="tarjeta">
+                    <h4>Reglas agrupadas</h4>
+                    <p>Las reglas que se repetían se juntan en una sola, y el CSS queda ordenado por secciones.</p>
+                    <p class="leyenda">Antes</p>
+                    <pre class="codigo antes"><code>.tarjeta { ...mismas reglas... }
+.persona { ...mismas reglas... }
+.menu-contenido { width: 85%; ... }
+.portada-contenido { width: 85%; ... }</code></pre>
+                    <p class="leyenda">Después</p>
+                    <pre class="codigo despues"><code>.tarjeta,
+.persona { ...una sola vez... }
+.contenedor { width: 85%; ... }</code></pre>
+                </article>
+            </div>
+        </section>
+
+        <section class="seccion seccion-alterna" id="git">
+            <h2>Cómo hemos trabajado con Git</h2>
+            <ol class="pasos">
+                <li class="paso"><span class="numero">1</span> Crear el repositorio en GitHub y conectar las claves SSH
+                </li>
+                <li class="paso"><span class="numero">2</span> Clonar el repositorio en cada ordenador</li>
+                <li class="paso"><span class="numero">3</span> Crear una rama para Java y otra para la web</li>
+                <li class="paso"><span class="numero">4</span> Hacer commits pequeños y subirlos con push</li>
+                <li class="paso"><span class="numero">5</span> Probar restore y revert para deshacer cambios</li>
+                <li class="paso"><span class="numero">6</span> Fusionar las ramas en main con Pull Request</li>
+            </ol>
+        </section>
+
+    </main>
+
+    <footer class="pie">
+        <p>Proyecto T4 · Entornos de Desarrollo · 1.º DAW</p>
+        <p>Aarón Fernández Ternero y Marcos España Grijota</p>
+    </footer>
+
+</body>
+
+</html>
