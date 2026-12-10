@@ -9,4 +9,4 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
-      - run: javac java/CodigoLimpio.java
+      - run: javac java/codigoLimpio.java
