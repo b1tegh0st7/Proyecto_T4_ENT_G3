@@ -9,4 +9,4 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
-      - run: javac java/codigoLimpio.java
+      - run: javac -d out java/CuentaRefactorizado.java java/MainRefactorizado.java
